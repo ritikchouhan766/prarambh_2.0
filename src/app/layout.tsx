@@ -100,14 +100,15 @@ export default function RootLayout({
       lang="en-IN"
       className={manrope.variable}
       data-scroll-behavior="smooth"
+      suppressHydrationWarning
     >
-      <head>
+      <head suppressHydrationWarning />
+      <body className="antialiased bg-white text-body">
         <script
+          suppressHydrationWarning
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: jsonLd([organization, website]) }}
         />
-      </head>
-      <body className="antialiased bg-white text-body">
         <Navbar />
         <main>{children}</main>
         <Footer />

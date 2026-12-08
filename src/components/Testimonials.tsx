@@ -432,64 +432,8 @@ function FeedbackModal({ onClose }: { onClose: () => void }) {
 // ─── MAIN TESTIMONIALS SECTION ─────────────────────────────────────────────
 export default function Testimonials() {
   const perPage = useCardsPerPage();
-  const [liveReviews, setLiveReviews] = useState<
-    Array<(typeof TESTIMONIALS)[number]>
-  >([]);
-  const [googleRating, setGoogleRating] = useState<number | null>(null);
-  const [googleReviewCount, setGoogleReviewCount] = useState<number | null>(
-    null,
-  );
+  const displayedTestimonials = TESTIMONIALS;
 
-  useEffect(() => {
-    let cancelled = false;
-    fetch("/api/google-reviews", { cache: "no-store" })
-      .then((response) => response.json())
-      .then(
-        (data: {
-          success?: boolean;
-          rating?: number;
-          reviewCount?: number;
-          reviews?: Array<{
-            name: string;
-            rating: number | null;
-            text: string;
-          }>;
-        }) => {
-          if (
-            cancelled ||
-            data.success !== true ||
-            !Array.isArray(data.reviews)
-          )
-            return;
-          const converted = data.reviews
-            .filter((review) => review.text.trim().length > 0)
-            .map((review) => {
-              const name = review.name.trim() || "Google reviewer";
-              return {
-                initial: name.charAt(0).toUpperCase(),
-                name,
-                role: review.rating
-                  ? `Google reviewer · ${review.rating}/5`
-                  : "Google reviewer",
-                quote: review.text,
-                color: "#0E7C7B",
-              };
-            });
-          setLiveReviews(converted);
-          setGoogleRating(typeof data.rating === "number" ? data.rating : null);
-          setGoogleReviewCount(
-            typeof data.reviewCount === "number" ? data.reviewCount : null,
-          );
-        },
-      )
-      .catch(() => {});
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
-  const displayedTestimonials =
-    liveReviews.length > 0 ? liveReviews : TESTIMONIALS;
   const total = displayedTestimonials.length;
   const totalPages = Math.ceil(total / perPage);
 
@@ -580,9 +524,7 @@ export default function Testimonials() {
                 What Families Are Saying
               </h2>
               <p style={{ fontSize: "17px", color: "#718096" }}>
-                {googleRating !== null && googleReviewCount !== null
-                  ? `Google rating ${googleRating.toFixed(1)} from ${googleReviewCount} reviews.`
-                  : "Real experiences from parents and patients of Parambh, Jodhpur."}
+                Real experiences from parents and patients of Prarambh, Jodhpur.
               </p>
             </div>
 
