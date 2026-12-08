@@ -1,117 +1,179 @@
-# Parambh Rehab Center
+# Prarambh Rehabilitation Centre Website
 
-Production-ready Next.js website for **Parambh Rehab Center**, Jodhpur.
+Production Next.js website for **Prarambh Rehabilitation Centre**, Jodhpur, Rajasthan.
 
-## Tech Stack
+## Stack
 
-- **Framework**: Next.js 14 (App Router)
-- **Language**: TypeScript
-- **Styling**: Tailwind CSS
-- **Fonts**: DM Sans + DM Serif Display (Google Fonts via next/font)
-- **Deployment**: Vercel
+- Next.js 16 App Router
+- React 19
+- TypeScript
+- Tailwind CSS 4
+- Next.js optimized images
+- Google Apps Script form proxy
+- Schema.org JSON-LD
+- Dynamic XML sitemap and robots configuration
 
-## Project Structure
+## Public routes
 
-```
-src/
-├── app/
-│   ├── layout.tsx          # Root layout — Navbar, Footer, WhatsApp float
-│   ├── globals.css         # Global styles + Tailwind layers
-│   ├── page.tsx            # Home page
-│   ├── not-found.tsx       # 404 page
-│   ├── services/
-│   │   └── page.tsx        # Services detail page
-│   ├── conditions/
-│   │   └── page.tsx        # Conditions We Treat page
-│   ├── therapist/
-│   │   └── page.tsx        # Therapist profiles page
-│   └── contact/
-│       ├── page.tsx        # Contact page (server component)
-│       └── ContactForms.tsx# Forms (client component)
-│
-├── components/
-│   ├── Navbar.tsx          # Sticky responsive navbar
-│   ├── Footer.tsx          # Site footer
-│   ├── Hero.tsx            # Home hero section
-│   ├── Services.tsx        # Services card grid (preview)
-│   ├── Conditions.tsx      # Conditions grid (preview)
-│   ├── Therapist.tsx       # Therapist profile card
-│   ├── Testimonials.tsx    # Parent testimonials
-│   ├── CTA.tsx             # Final CTA banner
-│   └── WhatsAppFloat.tsx   # Fixed WhatsApp button
-│
-└── lib/
-    ├── constants.ts        # ALL data — services, conditions, therapists, etc.
-    └── utils.ts            # Utility functions
-```
+| Route               | Purpose                            |
+| ------------------- | ---------------------------------- |
+| `/`                 | Homepage                           |
+| `/services`         | Therapy service directory          |
+| `/services/[slug]`  | Individual therapy pages           |
+| `/conditions`       | Developmental conditions and signs |
+| `/therapist`        | Therapist directory                |
+| `/therapist/[slug]` | Individual therapist profiles      |
+| `/gallery`          | Clinic and therapy gallery         |
+| `/faq`              | Parent FAQ                         |
+| `/founder`          | Founder profile                    |
+| `/contact`          | Contact, map and appointment forms |
 
-## Getting Started
+Assessment and careers routes are intentionally not part of the public website.
 
-```bash
-# Install dependencies
+## Local development
+
+```powershell
 npm install
-
-# Run development server
+Copy-Item .env.example .env.local
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000)
+Open `http://localhost:3000`.
 
-## Deploy to Vercel
+## Environment variables
 
-1. Push this project to a GitHub repository
-2. Go to [vercel.com](https://vercel.com) → New Project
-3. Import your GitHub repo
-4. Vercel auto-detects Next.js — click **Deploy**
-5. Your site is live! ✅
+Configure these variables in `.env.local` or in the hosting platform dashboard.
 
-## Customization
+### `NEXT_PUBLIC_SITE_URL`
 
-### Update Business Details
+Public canonical production domain, for example:
 
-Edit `src/lib/constants.ts`:
-
-- `SITE` — phone, email, address, WhatsApp
-- `HOURS` — working hours
-- `FORMS` — replace dummy Google Form links with real ones
-
-### Replace Google Form Links
-
-In `src/lib/constants.ts`, update `FORMS`:
-
-```ts
-export const FORMS = {
-  appointment: "https://forms.google.com/YOUR-REAL-APPOINTMENT-FORM",
-  enquiry: "https://forms.google.com/YOUR-REAL-ENQUIRY-FORM",
-  feedback: "https://forms.google.com/YOUR-REAL-FEEDBACK-FORM",
-};
+```text
+NEXT_PUBLIC_SITE_URL=https://www.prarambhrehab.example
 ```
 
-### Add Therapist Photos
+Do not include a trailing slash.
 
-1. Place photos in `/public/images/` — e.g. `therapist-lakshita.jpg`
-2. The `avatar` field in `THERAPISTS` in `constants.ts` already points there
-3. Replace the emoji fallback with the real image
+This variable is used for:
 
-### Add a New Therapist
+- Canonical URLs
+- Metadata base URL
+- Open Graph URLs
+- Sitemap URLs
+- Robots sitemap declaration
+- Structured-data entity URLs
 
-Add an entry to the `THERAPISTS` array in `src/lib/constants.ts` following the existing structure.
+### `FORMS_APPS_SCRIPT_URL`
 
-### Update Conditions or Services
+Server-only Google Apps Script deployment URL used by `/api/form-submit`.
 
-All content is data-driven from `constants.ts`. No component changes needed.
+```text
+FORMS_APPS_SCRIPT_URL=https://script.google.com/macros/s/deployment-id/exec
+```
 
-## Pages & Routes
+Do not prefix this variable with `NEXT_PUBLIC_`. Do not place the Apps Script URL in React components, public constants or documentation files.
 
-| Route         | Page                                         |
-| ------------- | -------------------------------------------- |
-| `/`           | Home                                         |
-| `/services`   | All therapy services with full detail        |
-| `/conditions` | Conditions treated with warning signs        |
-| `/therapist`  | Therapist profiles                           |
-| `/contact`    | Contact, appointment form, enquiry form, map |
+## Form security
 
-## SEO
+Browser forms submit only to the same-origin Next.js route:
 
-Each page exports its own `metadata` object for title and description.
-Root metadata is in `src/app/layout.tsx`.
+```text
+POST /api/form-submit
+```
+
+The server route:
+
+- Uses a server-only deployment URL.
+- Rejects unknown fields.
+- Rejects null bytes and oversized fields.
+- Validates form type.
+- Validates name and Indian phone number formats.
+- Validates email when provided.
+- Uses a honeypot field.
+- Does not accept arbitrary upstream URL values.
+
+A missing `FORMS_APPS_SCRIPT_URL` safely produces HTTP 503 instead of leaking or guessing an endpoint.
+
+## SEO implementation
+
+- Static metadata for public pages.
+- Dynamic metadata for service and therapist detail pages.
+- Canonical URLs tied to `NEXT_PUBLIC_SITE_URL`.
+- Open Graph and Twitter metadata.
+- Organization, LocalBusiness, MedicalBusiness, WebSite, Service, Person, BreadcrumbList and FAQ structured data.
+- `/sitemap.xml` generated from public routes.
+- `/robots.txt` with public crawling permissions and the sitemap URL.
+- Single H1 on public pages.
+- Internal service, condition, FAQ and contact linking.
+- Descriptive image alternatives.
+- Optimized WebP gallery assets.
+- Branded social sharing artwork.
+
+SEO databases are stored in `seo/`:
+
+- `keyword-research.json`
+- `keyword-research.csv`
+- `keyword-clusters.json`
+- `social-media-hashtags.json`
+- `SEO-AUDIT.md`
+- `PRODUCTION-CHECKLIST.md`
+- `REQUIREMENT-CHECKLIST.md`
+
+Keyword search volume and competition fields are intentionally marked for external validation and are not fabricated.
+
+## Business details
+
+Business details are centralized in `src/lib/constants.ts`:
+
+- Name
+- Phone
+- WhatsApp number
+- Email
+- Full Jodhpur address
+- Postal code
+- Google Maps link
+- Opening hours
+
+Before deployment, verify the address and opening hours against Google Business Profile and update all displayed details together.
+
+## Images
+
+Run the optimization utility when source gallery or service images change:
+
+```powershell
+node scripts/optimize-images.mjs
+```
+
+It creates WebP gallery derivatives and a 1200×630 social sharing image.
+
+## Production build
+
+```powershell
+npm run build
+npm start
+```
+
+Before deployment:
+
+1. Set both environment variables in the production hosting dashboard.
+2. Confirm HTTPS and canonical domain routing.
+3. Redirect `www` and bare domain variants to one canonical domain.
+4. Verify the sitemap contains URLs.
+5. Verify the robots file includes the sitemap URL.
+6. Submit the sitemap to Google Search Console and Bing Webmaster Tools.
+7. Verify Google Business Profile NAP details.
+8. Configure GA4 only with an approved measurement ID.
+
+## Sensitive information
+
+Do not commit:
+
+- `.env.local`
+- Apps Script deployment URLs
+- API keys
+- OAuth secrets
+- Client secrets
+- Private certificates
+- Passwords or access tokens
+
+Use `.env.example` only for placeholders. Public business contact information is intentionally shared on the website and should remain limited to what the business approves for publication.

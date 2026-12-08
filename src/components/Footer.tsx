@@ -1,6 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
-import logo from "@/assets/branding/logo_footer.png";
+import Brand from "@/components/Brand";
 import { SITE, NAV_LINKS, HOURS, EMAIL_COMPOSE_URL } from "@/lib/constants";
 
 const socialLinks = [
@@ -54,25 +53,8 @@ export default function Footer() {
       <div className="site-container">
         <div className="footer-main">
           <div className="footer-intro">
-            <Link
-              href="/"
-              prefetch={true}
-              className="footer-brand-wrap"
-              aria-label="Parambh home"
-            >
-              <Image
-                src={logo}
-                alt="Parambh logo"
-                width={220}
-                height={90}
-                className="footer-brand-logo"
-                priority
-              />
-            </Link>
+            <Brand className="footer-brand-wrap" />
             <p className="footer-subtitle">
-              Child Rehabilitation Centre · Jodhpur
-            </p>
-            <p>
               Compassionate, personalized therapy that helps children build
               skills, confidence, and independence.
             </p>

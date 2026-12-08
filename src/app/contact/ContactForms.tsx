@@ -135,16 +135,8 @@ export default function ContactForms({
     const service = (formData.get("service") as string)?.trim();
     const website = (formData.get("website") as string)?.trim();
 
-    console.log("📋 APPOINTMENT FORM VALIDATION:", {
-      name,
-      phone,
-      email,
-      service,
-    });
-
     // Honeypot check
     if (website) {
-      console.warn("⚠️ Honeypot field filled - spam detected");
       return;
     }
 
@@ -191,8 +183,6 @@ export default function ContactForms({
       return;
     }
 
-    console.log("✅ APPOINTMENT FORM VALIDATION PASSED");
-
     const data: AppointmentFormData = {
       formType: "Appointment",
       name,
@@ -220,11 +210,8 @@ export default function ContactForms({
     const email = (formData.get("email") as string)?.trim();
     const website = (formData.get("website") as string)?.trim();
 
-    console.log("📋 ENQUIRY FORM VALIDATION:", { name, phone, email });
-
     // Honeypot check
     if (website) {
-      console.warn("⚠️ Honeypot field filled - spam detected");
       return;
     }
 
@@ -263,8 +250,6 @@ export default function ContactForms({
       return;
     }
 
-    console.log("✅ ENQUIRY FORM VALIDATION PASSED");
-
     const data: EnquiryFormData = {
       formType: "Enquiry",
       name,
@@ -286,11 +271,8 @@ export default function ContactForms({
     const feedback = (formData.get("feedback") as string)?.trim();
     const website = (formData.get("website") as string)?.trim();
 
-    console.log("📋 FEEDBACK FORM VALIDATION:", { name, feedback });
-
     // Honeypot check
     if (website) {
-      console.warn("⚠️ Honeypot field filled - spam detected");
       return;
     }
 
@@ -309,8 +291,6 @@ export default function ContactForms({
       });
       return;
     }
-
-    console.log("✅ FEEDBACK FORM VALIDATION PASSED");
 
     const data: FeedbackFormData = {
       formType: "Feedback",

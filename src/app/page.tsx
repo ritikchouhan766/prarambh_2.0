@@ -7,12 +7,14 @@ import Testimonials from "@/components/Testimonials";
 import CTA from "@/components/CTA";
 import FacilityGallery from "@/components/FacilityGallery";
 import { WHY_US, ASSESSMENT_STEPS, FAQ_ITEMS, SITE } from "@/lib/constants";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Parambh Rehab Center | Jodhpur",
+export const metadata: Metadata = pageMetadata({
+  title: "Child Rehabilitation Centre in Jodhpur",
   description:
-    "Expert physiotherapy, speech therapy, occupational therapy for children in Jodhpur. Certified pediatric therapist. Book your child's assessment today.",
-};
+    "Prarambh offers pediatric physiotherapy, speech therapy, occupational therapy, behaviour support, special education and child development services in Jodhpur, Rajasthan.",
+  path: "/",
+});
 
 // ── ABOUT SECTION ──────────────────────────────────────────────────────────────
 function About() {
@@ -53,7 +55,7 @@ function About() {
               A Place Where Every Child&apos;s Journey Begins
             </h2>
             <p className="about-lead">
-              Parambh is a dedicated private clinic in Jodhpur offering
+              Prarambh is a dedicated private clinic in Jodhpur offering
               specialized physiotherapy and multi-disciplinary rehabilitation
               for children with developmental, neurological, and physical
               challenges.
@@ -168,11 +170,6 @@ function AssessmentProcess() {
               </p>
             </article>
           ))}
-        </div>
-        <div className="mt-8 text-center">
-          <Link href="/assessment" className="btn-primary">
-            Learn the assessment process
-          </Link>
         </div>
       </div>
     </section>

@@ -1,0 +1,55 @@
+{
+  "brand": ["#PrarambhRehab", "#PrarambhRehabilitation", "#PrarambhJodhpur"],
+  "location": ["#Jodhpur", "#Rajasthan", "#JodhpurChildren", "#JodhpurParents"],
+  "general": [
+    "#ChildRehabilitation",
+    "#PediatricRehabilitation",
+    "#ChildDevelopment",
+    "#EarlyIntervention",
+    "#ParentSupport"
+  ],
+  "services": {
+    "pediatricPhysiotherapy": [
+      "#PediatricPhysiotherapy",
+      "#ChildPhysiotherapy",
+      "#CerebralPalsySupport",
+      "#MotorMilestones"
+    ],
+    "speechTherapy": [
+      "#SpeechTherapy",
+      "#LanguageDevelopment",
+      "#SpeechDelay",
+      "#CommunicationSupport"
+    ],
+    "occupationalTherapy": [
+      "#OccupationalTherapy",
+      "#SensoryIntegration",
+      "#FineMotorSkills",
+      "#DailyLivingSkills"
+    ],
+    "behaviourTherapy": [
+      "#BehaviourTherapy",
+      "#BehaviourSupport",
+      "#EmotionalRegulation",
+      "#ADHDSupport"
+    ],
+    "specialEducation": [
+      "#SpecialEducation",
+      "#LearningSupport",
+      "#SchoolReadiness",
+      "#InclusiveEducation"
+    ],
+    "psychologicalCounselling": [
+      "#ChildCounselling",
+      "#ParentGuidance",
+      "#MentalWellbeing",
+      "#FamilySupport"
+    ]
+  },
+  "platformNotes": {
+    "instagram": "Use 5–12 relevant hashtags; prioritize location and the specific therapy shown.",
+    "facebook": "Use 2–5 relevant hashtags and keep the message natural.",
+    "youtube": "Include relevant hashtags in descriptions and short clips; prioritize discoverability over volume.",
+    "guidance": "Do not place this database in meta keywords, titles or H1 headings."
+  }
+}

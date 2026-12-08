@@ -2,28 +2,26 @@
 import bharatPhoto from "@/assets/therapist/mr_bharat.png";
 
 export const SITE = {
-  name: "Parambh Rehab Center",
+  name: "Prarambh Rehabilitation Centre",
   tagline: "Empowering young minds and bodies",
-  shortName: "Parambh",
+  shortName: "Prarambh",
   phone: "+91 70238 78048",
   whatsapp: "917023878048",
   email: "prarambhrehabilitationcenter@gmail.com",
-  address: "Air Force Area, Jodhpur, Rajasthan",
+  address: "House no 45A, Golf Course Park Rd, near KV School, Airforce, Jodhpur, Rajasthan 342011",
+  locality: "Jodhpur",
+  region: "Rajasthan",
+  postalCode: "342011",
   mapShareLink: "https://www.google.com/maps/place/Prarambh+Child+Rehabilitation+center/@26.2622252,73.03385,17z",
 } as const;
 
 export const EMAIL_COMPOSE_URL = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(SITE.email)}`;
 
-// ─── GOOGLE APPS SCRIPT ENDPOINT ────────────────────────────────────────────
-// Real endpoint for form submissions — replaces dummy Google Forms
-export const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwpMYOK1jVOHUTSxZ18_bnDSOg_WYaS3xEGoM5NujqWP71HmlVqOrKQw96PRgzauZ9-yw/exec";
+// ─── GOOGLE APPS SCRIPT FORM ENDPOINT ──────────────────────────────────────
+// Intentionally not exported. Configure FORMS_APPS_SCRIPT_URL as a server-only
+// environment variable. This endpoint must never be exposed to browser code.
 
-// Legacy FORMS constant for backward compatibility (now unused)
-export const FORMS = {
-  appointment: APPS_SCRIPT_URL,
-  enquiry: APPS_SCRIPT_URL,
-  feedback: APPS_SCRIPT_URL,
-} as const;
+// Legacy FORMS constant removed to prevent deployment URL exposure.
 
 // ─── WORKING HOURS ─────────────────────────────────────────────────────────
 export const HOURS = [
@@ -37,11 +35,9 @@ export const NAV_LINKS = [
   { label: "Services",   href: "/services" },
   { label: "Conditions", href: "/conditions" },
   { label: "Therapist",  href: "/therapist" },
-  { label: "Assessment", href: "/assessment" },
   { label: "Gallery",    href: "/gallery" },
   { label: "FAQ",        href: "/faq" },
   { label: "Our founder", href: "/founder" },
-  { label: "Careers",    href: "/careers" },
   { label: "Contact",    href: "/contact" },
 ] as const;
 
@@ -123,6 +119,11 @@ export interface Condition {
   overview: string;
   warnings: string[];
   therapyHelps: string[];
+  dailyImpact: string;
+  professionalEvaluation: string;
+  availableInterventions: string[];
+  possibleBenefits: string[];
+  limitations: string[];
 }
 
 export const CONDITIONS: Condition[] = [
@@ -131,7 +132,7 @@ export const CONDITIONS: Condition[] = [
     title: "Speech Delay",
     preview: "Difficulty speaking, limited vocabulary, or unclear speech for their age.",
     overview:
-      "Speech delay affects how children develop language and communication. It can be isolated or associated with autism, hearing loss, or cognitive delays.",
+      "A difference or delay in speech and language development can affect how a child understands and shares messages. Communication needs have many possible influences and vary from child to child.",
     warnings: [
       "No babbling by 12 months",
       "No single words by 16 months",
@@ -144,13 +145,30 @@ export const CONDITIONS: Condition[] = [
       "Parent coaching for home practice",
       "AAC tools if needed (non-verbal support)",
     ],
+    dailyImpact:
+      "A child may find it harder to express needs, understand directions, join conversations, or take part in play and learning. The impact depends on the child's communication strengths and environment.",
+    professionalEvaluation:
+      "Consider discussing persistent communication concerns with a qualified professional, especially if your child is losing skills they previously used. A clinician may also recommend checking hearing or other developmental factors.",
+    availableInterventions: [
+      "Speech and language therapy focused on useful everyday communication",
+      "Play-based language activities and parent guidance",
+      "Augmentative and alternative communication (AAC) options when appropriate",
+    ],
+    possibleBenefits: [
+      "More ways to understand and communicate messages",
+      "Improved participation in play, routines, and learning activities",
+    ],
+    limitations: [
+      "A communication concern does not identify its cause by itself; a broader or hearing evaluation may be appropriate.",
+      "Progress differs between children and depends on their needs, context, and consistency of support.",
+    ],
   },
   {
     icon: "🧠",
     title: "Autism Spectrum",
     preview: "Communication, social, and behavioural challenges needing structured support.",
     overview:
-      "ASD is a neurodevelopmental condition affecting social communication and behaviour. Early, intensive therapy significantly improves outcomes and independence.",
+      "Autism is a neurodevelopmental difference that can influence social communication, interests, sensory experiences, and routines. Each autistic child has an individual pattern of strengths and support needs.",
     warnings: [
       "Limited eye contact or social smiling",
       "No response to their name by 12 months",
@@ -163,13 +181,30 @@ export const CONDITIONS: Condition[] = [
       "Sensory integration therapy",
       "Communication and speech development",
     ],
+    dailyImpact:
+      "Communication, sensory experiences, social situations, or changes in routine may affect participation at home, school, or in the community. The kinds of support that help are individual.",
+    professionalEvaluation:
+      "Consider professional guidance when ongoing communication, interaction, sensory, or routine-related needs are affecting daily life. Discuss any loss of previously acquired skills promptly with a qualified health professional.",
+    availableInterventions: [
+      "Speech and language support for communication goals",
+      "Occupational therapy and sensory integration approaches when appropriate",
+      "Behaviour therapy, special education, or psychological counselling based on the child's goals",
+    ],
+    possibleBenefits: [
+      "Support for communication, daily routines, and participation",
+      "Practical strategies for the child and family in relevant settings",
+    ],
+    limitations: [
+      "Autism is not cured by therapy; support should respect the child's individuality and focus on meaningful goals.",
+      "No single approach suits every child, and outcomes cannot be guaranteed.",
+    ],
   },
   {
     icon: "⚡",
     title: "ADHD",
     preview: "Attention difficulties and hyperactivity affecting learning and daily life.",
     overview:
-      "ADHD affects attention, impulse control, and activity level. Without support, it can significantly impact learning, relationships, and self-esteem.",
+      "ADHD can involve ongoing differences in attention, activity level, and impulse control. These traits may affect daily tasks, but assessment is needed to understand what is contributing to a child's difficulties.",
     warnings: [
       "Unable to focus for age-appropriate time",
       "Constant movement, climbing, or running",
@@ -182,13 +217,30 @@ export const CONDITIONS: Condition[] = [
       "Parent training strategies",
       "School readiness programs",
     ],
+    dailyImpact:
+      "A child may need extra support with starting or finishing tasks, waiting, transitions, organisation, or managing activity in learning and family routines.",
+    professionalEvaluation:
+      "Seek guidance when attention, activity, or impulse-control concerns persist and interfere with learning, relationships, or daily routines. A qualified clinician can consider the child's development and circumstances before identifying a cause.",
+    availableInterventions: [
+      "Behaviour therapy and practical routine strategies",
+      "Occupational therapy for functional attention and self-regulation goals",
+      "Special education or psychological counselling when appropriate",
+    ],
+    possibleBenefits: [
+      "Strategies for task participation, routines, and self-management",
+      "Guidance that helps caregivers respond consistently to a child's needs",
+    ],
+    limitations: [
+      "Attention and activity concerns can have different causes; therapy is not a substitute for clinical assessment.",
+      "Therapy does not replace medical advice or treatment a child's clinician may recommend.",
+    ],
   },
   {
     icon: "🚶",
     title: "Walking Difficulty",
     preview: "Gait abnormalities, toe-walking, balance issues, or delayed walking.",
     overview:
-      "Gait abnormalities, delayed walking, or unusual patterns often respond very well to physiotherapy intervention, especially when treated early.",
+      "Differences in walking or balance can have many causes. A physiotherapy assessment can help describe movement and identify whether further clinical review or support may be useful.",
     warnings: [
       "Not walking independently by 18 months",
       "Persistent toe-walking after age 3",
@@ -201,13 +253,30 @@ export const CONDITIONS: Condition[] = [
       "Orthotic assessment and referral",
       "Strength-building for lower limbs",
     ],
+    dailyImpact:
+      "Walking, balance, stairs, playground activities, or keeping up with peers may be more difficult or tiring for a child with movement concerns.",
+    professionalEvaluation:
+      "Consider an evaluation for persistent toe-walking, delayed walking, frequent falls, or a gait difference that affects daily activities. Sudden changes, pain, or loss of movement skills should be discussed promptly with a medical professional.",
+    availableInterventions: [
+      "Pediatric physiotherapy for strength, balance, coordination, and movement goals",
+      "Gait observation and practice tailored to the child's needs",
+      "Orthotic assessment or referral when clinically appropriate",
+    ],
+    possibleBenefits: [
+      "Support for balance, strength, and confidence in everyday movement",
+      "Practical movement goals for home, school, and play where appropriate",
+    ],
+    limitations: [
+      "Walking differences may require medical or specialist assessment to understand their cause.",
+      "Orthotics or other referrals are considered individually; physiotherapy cannot guarantee a particular gait outcome.",
+    ],
   },
   {
     icon: "💪",
     title: "Weak Muscles",
     preview: "Hypotonia, poor posture, or low muscle strength limiting activities.",
     overview:
-      "Hypotonia (low muscle tone) affects strength, posture, and movement. Children appear 'floppy' and tire easily. Physiotherapy is the primary treatment.",
+      "Low muscle tone or reduced strength may affect posture, movement, and endurance. These observations can have different underlying causes and should be understood in the context of the child's health and development.",
     warnings: [
       "Difficulty holding head up or sitting unsupported",
       "Feeling 'floppy' when held",
@@ -220,13 +289,30 @@ export const CONDITIONS: Condition[] = [
       "Proprioceptive and sensory input techniques",
       "Home exercise programs for parents",
     ],
+    dailyImpact:
+      "A child may find it harder to maintain posture, move between positions, play actively, or continue an activity without tiring. The effect varies with the child's abilities and health.",
+    professionalEvaluation:
+      "Consider professional guidance when low strength, posture, or movement is affecting daily activities or milestones. Sudden weakness, pain, or loss of skills warrants prompt medical advice.",
+    availableInterventions: [
+      "Pediatric physiotherapy for strength, posture, and movement goals",
+      "Occupational therapy when motor or sensory needs affect daily activities",
+      "Family guidance for activities selected for the child's plan",
+    ],
+    possibleBenefits: [
+      "Support for strength, postural control, and participation in daily activities",
+      "Caregiver strategies that can make movement practice more manageable",
+    ],
+    limitations: [
+      "Low tone or weakness can be associated with different conditions and may need medical evaluation.",
+      "Exercises and progress must be individualised; therapy does not guarantee a specific strength or milestone outcome.",
+    ],
   },
   {
     icon: "🌱",
     title: "Developmental Delay",
     preview: "Delays in motor, cognitive, or social milestones vs. typical development.",
     overview:
-      "Global developmental delay affects multiple areas — motor, language, cognitive, and social development. Multi-disciplinary therapy provides the best outcomes.",
+      "Developmental delay describes progress that is slower than expected in one or more areas, such as movement, communication, learning, or social participation. It is a description of development, not a diagnosis of the underlying cause.",
     warnings: [
       "Significant delay in 2 or more developmental areas",
       "Not meeting expected milestones for age",
@@ -238,6 +324,23 @@ export const CONDITIONS: Condition[] = [
       "Coordinated therapy across all affected areas",
       "Family education and coping strategies",
       "Regular progress reviews and goal updates",
+    ],
+    dailyImpact:
+      "A child may need support with communication, movement, play, learning, self-care, or joining family and school routines. The areas affected and level of support vary widely.",
+    professionalEvaluation:
+      "Consider a developmental discussion when a child is not gaining expected skills or when concerns appear across more than one area. Loss of skills should be discussed promptly with a qualified health professional.",
+    availableInterventions: [
+      "A combination of physiotherapy, speech and language therapy, occupational therapy, behaviour therapy, or special education based on identified goals",
+      "Psychological counselling and child guidance when relevant to the child's and family's needs",
+      "Family guidance and regular goal review as part of the support plan",
+    ],
+    possibleBenefits: [
+      "Support for functional skills and participation in activities that matter to the family",
+      "Clearer shared goals and strategies across relevant areas of development",
+    ],
+    limitations: [
+      "Developmental delay has many possible causes; therapy alone may not identify or treat an underlying medical condition.",
+      "Children develop at different rates, and the pace and extent of progress cannot be predicted or guaranteed.",
     ],
   },
 ];

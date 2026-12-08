@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { SITE } from "@/lib/constants";
-import { FORMS } from "@/lib/constants";
 import ContactForms from "@/app/contact/ContactForms";
 import therapyBg from "@/assets/services/creative-activity.png";
 
@@ -54,11 +53,7 @@ export default function CTA() {
         </div>
 
         <div className="mx-auto max-w-[760px] text-left">
-          <ContactForms
-            appointmentFormUrl={FORMS.appointment}
-            enquiryFormUrl={FORMS.enquiry}
-            showEnquiry={false}
-          />
+          <ContactForms />
         </div>
       </div>
     </section>

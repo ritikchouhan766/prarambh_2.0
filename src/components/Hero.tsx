@@ -52,7 +52,6 @@ export default function Hero() {
             <span aria-hidden="true">&#9679;</span> Now accepting new patients —
             Jodhpur
           </p>
-          <p className="eyebrow">Parambh Rehab Center</p>
           <h1 id="hero-heading">
             Helping children grow stronger, move better, and live independently.
           </h1>
@@ -61,7 +60,7 @@ export default function Hero() {
             a warm, child-friendly environment where every small step matters.
           </p>
           <div className="hero-actions" aria-label="Appointment options">
-            <Link href="/contact" className="btn-primary">
+            <Link href="/contact" className="btn-primary hero-appointment">
               <span aria-hidden="true">&#128197;</span> Book appointment
             </Link>
             <a href={`tel:${SITE.phone}`} className="btn-call">

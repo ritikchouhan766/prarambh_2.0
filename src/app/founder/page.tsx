@@ -2,11 +2,14 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { getTherapistImage, THERAPISTS } from "@/lib/constants";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Our Founder",
-  description: "Meet the founder of Parambh Rehab Center in Jodhpur.",
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Our Founder | Prarambh Rehabilitation Jodhpur",
+  description:
+    "Learn about the founder and clinical philosophy behind Prarambh Rehabilitation Centre in Jodhpur, Rajasthan.",
+  path: "/founder",
+});
 
 export default function FounderPage() {
   const founder = THERAPISTS[0];
@@ -37,7 +40,6 @@ export default function FounderPage() {
                 width={327}
                 height={321}
                 quality={90}
-                unoptimized
                 priority
                 sizes="(max-width: 800px) 100vw, 327px"
                 className="h-full w-full object-cover object-center"

@@ -12,8 +12,7 @@ export default function GalleryPage() {
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const selected = currentIndex === null ? null : FACILITY_IMAGES[currentIndex];
 
-  const openImage = (image: string, label: string, index: number) => {
-    if (!image.trim()) return;
+  const openImage = (index: number) => {
     if (closeTimer.current) clearTimeout(closeTimer.current);
     setIsClosing(false);
     setCurrentIndex(index);
@@ -91,25 +90,21 @@ export default function GalleryPage() {
       <section className="py-16 md:py-20 bg-[#f9fbfb]">
         <div className="site-container">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {FACILITY_IMAGES.map(({ image, label }, index) => (
+            {FACILITY_IMAGES.map(({ image }, index) => (
               <button
-                key={label + index}
+                key={index}
                 type="button"
-                onClick={() => openImage(image, label, index)}
+                onClick={() => openImage(index)}
                 className="group relative aspect-[4/3] overflow-hidden rounded-[22px] border border-[#dbe9ee] bg-white text-left shadow-[0_18px_38px_rgba(24,53,68,0.06)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_22px_38px_rgba(24,53,68,0.09)]"
-                aria-label={`Open ${label} gallery image`}
+                aria-label={`Open gallery image ${index + 1}`}
               >
                 <Image
                   src={image}
-                  alt={label}
+                  alt={`Child rehabilitation activity at Prarambh Jodhpur — image ${index + 1}`}
                   fill
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#102b3d]/75 via-transparent to-transparent" />
-                <span className="absolute bottom-0 left-0 right-0 p-4 text-base font-semibold text-white">
-                  {label}
-                </span>
               </button>
             ))}
           </div>
@@ -124,7 +119,7 @@ export default function GalleryPage() {
           }}
           role="dialog"
           aria-modal="true"
-          aria-label={selected.label}
+          aria-label={`Gallery image ${currentIndex! + 1} of ${FACILITY_IMAGES.length}`}
         >
           <div
             className="gallery-lightbox-content"
@@ -168,7 +163,7 @@ export default function GalleryPage() {
             <div className="gallery-lightbox-image">
               <Image
                 src={selected.image}
-                alt={selected.label}
+                alt={`Prarambh therapy centre — enlarged gallery image ${currentIndex! + 1}`}
                 fill
                 sizes="100vw"
                 unoptimized
@@ -187,26 +182,23 @@ export default function GalleryPage() {
               ❯
             </button>
 
-            <p className="gallery-lightbox-caption">
-              {selected.label}{" "}
-              <span className="text-white/65">
-                ({currentIndex! + 1} / {FACILITY_IMAGES.length})
-              </span>
+            <p className="gallery-lightbox-caption" aria-live="polite">
+              Image {currentIndex! + 1} of {FACILITY_IMAGES.length}
             </p>
 
             <div className="gallery-lightbox-thumbnails">
-              {FACILITY_IMAGES.map(({ image, label }, index) => (
+              {FACILITY_IMAGES.map(({ image }, index) => (
                 <button
-                  key={`${label}-${index}`}
+                  key={index}
                   type="button"
                   onClick={() => setCurrentIndex(index)}
                   className={`relative h-12 w-16 shrink-0 overflow-hidden rounded-md border-2 transition sm:h-14 sm:w-20 ${index === currentIndex ? "border-white opacity-100" : "border-white/35 opacity-60 hover:opacity-100"}`}
-                  aria-label={`Show ${label}`}
+                  aria-label={`Show gallery image ${index + 1}`}
                   aria-current={index === currentIndex ? "true" : undefined}
                 >
                   <Image
                     src={image}
-                    alt=""
+                    alt={`Prarambh therapy centre — thumbnail ${index + 1}`}
                     fill
                     sizes="80px"
                     unoptimized

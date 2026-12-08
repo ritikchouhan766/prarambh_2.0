@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { THERAPISTS, getTherapistImage } from "@/lib/constants";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Our Therapists",
+export const metadata: Metadata = pageMetadata({
+  title: "Pediatric Therapists at Prarambh Jodhpur",
   description:
-    "Meet Lakshita Chouhan and our team of certified pediatric therapists at Parambh Rehab Center, Jodhpur.",
-};
+    "Meet the Prarambh therapy team supporting children and families in Jodhpur through pediatric rehabilitation and developmental care.",
+  path: "/therapist",
+});
 
 export default function TherapistPage() {
   return (

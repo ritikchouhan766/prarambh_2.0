@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { SITE, EMAIL_COMPOSE_URL } from "@/lib/constants";
 
 const socialButtons = [
@@ -53,6 +53,14 @@ const socialButtons = [
 
 export default function WhatsAppFloat() {
   const [isVisible, setIsVisible] = useState(true);
+
+  useEffect(() => {
+    const mobileViewport = window.matchMedia("(max-width: 540px)");
+    const updateVisibility = () => setIsVisible(!mobileViewport.matches);
+    updateVisibility();
+    mobileViewport.addEventListener("change", updateVisibility);
+    return () => mobileViewport.removeEventListener("change", updateVisibility);
+  }, []);
 
   return (
     <div

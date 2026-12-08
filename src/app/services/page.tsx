@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SERVICES } from "@/lib/constants";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Therapy Services",
+export const metadata: Metadata = pageMetadata({
+  title: "Pediatric Therapy Services in Jodhpur",
   description:
-    "Pediatric physiotherapy, speech therapy, occupational therapy, behaviour therapy, special education and psychological counselling for children in Jodhpur.",
-};
+    "Explore pediatric physiotherapy, speech therapy, occupational therapy, sensory integration, behaviour therapy, special education and child counselling at Prarambh Jodhpur.",
+  path: "/services",
+});
 
 const BG_MAP: Record<string, string> = {
   "bg-teal-pale": "#E8F6F6",

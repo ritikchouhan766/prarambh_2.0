@@ -25,7 +25,7 @@ const CONFIG = {
   BUSINESS_NAME: "Prarambh Child Rehab Center",
   BUSINESS_PHONE: "+91 70238 78048",
   WEBSITE_URL: "",
-  DEBUG_LOGGING: true, // Set to false in production
+  DEBUG_LOGGING: false, // Set to false in production
 };
 
 const HEADERS = [
@@ -87,7 +87,7 @@ function doPost(e) {
   log("POST request received", "Processing form submission...");
 
   try {
-    log("Received parameters", e.parameter);
+    // Do not log raw form parameters because submissions may contain personal data.
 
     // --------------------------------------------------------
     // Validate request has data
@@ -106,7 +106,6 @@ function doPost(e) {
     // --------------------------------------------------------
 
     const data = normalizeData(e.parameter);
-    log("Normalized data", JSON.stringify(data));
 
     // --------------------------------------------------------
     // Honeypot spam protection

@@ -1,19 +1,20 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CONDITIONS } from "@/lib/constants";
+import { CONDITIONS, SITE } from "@/lib/constants";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Conditions We Treat",
+export const metadata: Metadata = pageMetadata({
+  title: "Developmental Conditions & Child Therapy Support",
   description:
-    "Speech delay, autism, ADHD, walking difficulties, weak muscles, developmental delay — understand the signs and how therapy helps your child.",
-};
+    "Understand common signs of speech delay, autism, ADHD, cerebral palsy, developmental delay and learning difficulties and explore therapy support in Jodhpur.",
+  path: "/conditions",
+});
 
 export default function ConditionsPage() {
   return (
     <>
-      {/* Page Hero */}
-      <div className="page-hero">
-        <div className="site-container">
+      <div className="page-hero conditions-page-hero">
+        <div className="site-container conditions-hero-content">
           <nav className="flex items-center gap-2 text-[13px] text-muted mb-4">
             <Link href="/" className="hover:text-teal transition-colors">
               Home
@@ -21,103 +22,128 @@ export default function ConditionsPage() {
             <span className="text-muted">›</span>
             <span className="text-slate">Conditions We Treat</span>
           </nav>
-          <h1 className="font-serif text-[clamp(26px,4vw,40px)] text-slate mb-3">
-            Is Your Child Showing These Signs?
+          <p className="conditions-eyebrow">Support for growing skills</p>
+          <h1 className="font-serif text-slate mb-3">
+            Understanding your child&apos;s needs
           </h1>
-          <p className="text-muted text-[17px] max-w-[600px]">
-            Recognizing the signs early is the first step. Here&apos;s what to
-            look for — and how therapy can help your child thrive.
+          <p className="text-muted text-[16px] max-w-[680px]">
+            Explore common developmental and movement concerns, what they may
+            affect, and the support options available at Prarambh.
           </p>
         </div>
       </div>
 
-      <section className="section-pad">
+      <section className="conditions-page-section">
         <div className="site-container">
-          <p className="text-[16px] text-body leading-[1.75] max-w-[700px] mb-12">
-            Every child develops differently. But certain signs can indicate
-            that your child might benefit from early intervention therapy. The
-            earlier therapy begins, the better the outcomes — don&apos;t wait
-            for the &ldquo;right age&rdquo; to seek help.
-          </p>
+          <div className="conditions-intro-row">
+            <div>
+              <span className="tag-pill">Conditions and concerns</span>
+              <h2>Every child has their own pattern of strengths</h2>
+              <p>
+                A sign on this page is not a diagnosis. If you have concerns
+                about your child&apos;s development or movement, discuss them
+                with a qualified health professional who can consider the whole
+                child.
+              </p>
+            </div>
+            <p className="conditions-guidance">
+              These summaries are for general information. They do not replace
+              an individual evaluation or medical advice. Support is planned
+              around a child&apos;s needs and goals; progress varies and is not
+              guaranteed.
+            </p>
+          </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <div className="condition-grid">
             {CONDITIONS.map((cond) => (
-              <div
-                key={cond.title}
-                className="bg-white rounded-[20px] p-8 border border-border shadow-sm transition-all duration-200 hover:shadow-lg hover:border-teal"
-              >
-                <div className="text-[40px] mb-3.5">{cond.icon}</div>
-                <h3 className="font-serif text-[20px] text-slate mb-2">
-                  {cond.title}
-                </h3>
-                <p className="text-[15px] text-body leading-[1.7] mb-5">
-                  {cond.overview}
-                </p>
+              <article key={cond.title} className="condition-card">
+                <header className="condition-card-header">
+                  <span className="condition-icon" aria-hidden="true">
+                    {cond.icon}
+                  </span>
+                  <div>
+                    <h2>{cond.title}</h2>
+                    <p>{cond.overview}</p>
+                  </div>
+                </header>
 
-                {/* Warning signs */}
-                <div className="bg-[#FFF8F0] border border-[#FCD34D] rounded-lg p-3.5 mb-4">
-                  <p className="text-[13px] font-semibold text-[#92400E] mb-2">
-                    ⚠ When to be concerned:
-                  </p>
-                  <ul className="flex flex-col gap-1 list-none">
-                    {cond.warnings.map((w) => (
-                      <li
-                        key={w}
-                        className="flex items-center gap-1.5 text-[13px] text-[#78350F]"
-                      >
-                        <span className="text-[11px]">⚠</span> {w}
-                      </li>
-                    ))}
-                  </ul>
+                <div className="condition-info-grid">
+                  <section className="condition-info-block condition-signs">
+                    <h3>Common signs to discuss</h3>
+                    <ul>
+                      {cond.warnings.map((warning) => (
+                        <li key={warning}>{warning}</li>
+                      ))}
+                    </ul>
+                    <p className="condition-note">
+                      Signs are prompts for discussion, not diagnostic criteria.
+                    </p>
+                  </section>
+
+                  <section className="condition-info-block">
+                    <h3>Daily life and development</h3>
+                    <p>{cond.dailyImpact}</p>
+                    <h3 className="condition-subheading">
+                      When to consider an evaluation
+                    </h3>
+                    <p>{cond.professionalEvaluation}</p>
+                  </section>
                 </div>
 
-                {/* Therapy helps */}
-                <div className="bg-sage-pale border-l-4 border-sage rounded-lg p-3.5">
-                  <p className="text-[13px] font-semibold text-sage mb-2">
-                    ✓ How therapy helps:
+                <section className="condition-info-block condition-options">
+                  <h3>Support options at Prarambh</h3>
+                  <p className="condition-section-intro">
+                    Options are considered according to the child&apos;s
+                    assessment and agreed goals.
                   </p>
-                  <ul className="flex flex-col gap-1 list-none">
-                    {cond.therapyHelps.map((h) => (
-                      <li
-                        key={h}
-                        className="flex items-center gap-1.5 text-[13px] text-slate"
-                      >
-                        <span className="text-sage font-bold text-[11px]">
-                          ✓
-                        </span>{" "}
-                        {h}
-                      </li>
+                  <ul>
+                    {cond.availableInterventions.map((intervention) => (
+                      <li key={intervention}>{intervention}</li>
                     ))}
                   </ul>
+                </section>
+
+                <div className="condition-info-grid condition-outcomes">
+                  <section className="condition-info-block">
+                    <h3>What appropriate support may help with</h3>
+                    <ul>
+                      {cond.possibleBenefits.map((benefit) => (
+                        <li key={benefit}>{benefit}</li>
+                      ))}
+                    </ul>
+                  </section>
+                  <section className="condition-info-block condition-limitations">
+                    <h3>Important considerations</h3>
+                    <ul>
+                      {cond.limitations.map((limitation) => (
+                        <li key={limitation}>{limitation}</li>
+                      ))}
+                    </ul>
+                  </section>
                 </div>
-              </div>
+              </article>
             ))}
           </div>
 
-          {/* Bottom CTA */}
-          <div
-            className="mt-12 rounded-[20px] p-10 text-center border border-teal/15"
-            style={{ background: "linear-gradient(135deg, #E8F6F6, #EBF3FC)" }}
-          >
-            <h3 className="font-serif text-[24px] text-slate mb-3">
-              Not Sure What Your Child Needs?
-            </h3>
-            <p className="text-muted text-[16px] mb-7 max-w-[500px] mx-auto">
-              A comprehensive initial assessment takes 45–60 minutes and gives
-              you a clear picture of your child&apos;s needs and the right
-              therapy path forward.
-            </p>
-            <div className="flex flex-wrap gap-3 justify-center">
+          <div className="conditions-contact-band">
+            <div>
+              <h2>Talk through your concerns with the team</h2>
+              <p>
+                Contact Prarambh to ask about services and the next step for
+                your family.
+              </p>
+            </div>
+            <div className="conditions-contact-actions">
               <Link href="/contact" className="btn-primary">
-                📅 Book an Assessment
+                Contact the centre
               </Link>
               <a
-                href="https://wa.me/917023878048"
+                href={`https://wa.me/${SITE.whatsapp}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-wa"
               >
-                💬 Ask on WhatsApp
+                WhatsApp
               </a>
             </div>
           </div>

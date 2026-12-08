@@ -4,13 +4,15 @@ import Image from "next/image";
 import Link from "next/link";
 import ContactForms from "./ContactForms";
 import therapyBg from "@/assets/services/creative-activity.png";
-import { SITE, HOURS, FORMS, EMAIL_COMPOSE_URL } from "@/lib/constants";
+import { SITE, HOURS, EMAIL_COMPOSE_URL } from "@/lib/constants";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Contact & Book Appointment",
+export const metadata: Metadata = pageMetadata({
+  title: "Contact Prarambh in Jodhpur | Book an Assessment",
   description:
-    "Book an appointment or send an enquiry to Parambh Rehab Center in Jodhpur. Call, WhatsApp, or fill the form.",
-};
+    "Contact Prarambh Rehabilitation Centre in Jodhpur by phone, WhatsApp or online form to ask about child rehabilitation and therapy appointments.",
+  path: "/contact",
+});
 
 // ─── QUICK CONTACT CARDS ──────────────────────────────────────────────────────
 // icon shown as emoji, value shown inside card
@@ -40,7 +42,7 @@ const QUICK_CARDS = [
   {
     icon: "🕐",
     label: "Mon–Fri",
-    value: "9:00 AM – 6:00 PM",
+    value: "10:00 AM – 8:00 PM",
     href: null,
     external: false,
   },
@@ -364,10 +366,7 @@ export default function ContactPage() {
             </div>
 
             {/* RIGHT: Forms */}
-            <ContactForms
-              appointmentFormUrl={FORMS.appointment}
-              enquiryFormUrl={FORMS.enquiry}
-            />
+            <ContactForms showEnquiry={true} showFeedback={false} />
           </div>
         </div>
       </section>

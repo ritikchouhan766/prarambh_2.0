@@ -15,14 +15,19 @@ export default function Conditions({ preview = true }: ConditionsProps) {
             Is Your Child Facing Any of These?
           </h2>
           <p className="text-[17px] text-muted">
-            Early support leads to significantly better outcomes. We help with a wide range
-            of developmental and physical conditions.
+            Children develop at different rates. A conversation with a qualified
+            professional can help clarify whether evaluation or support may be
+            useful.
           </p>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-12">
           {CONDITIONS.map((cond) => (
-            <Link href="/conditions" key={cond.title} className="cond-card group">
+            <Link
+              href="/conditions"
+              key={cond.title}
+              className="cond-card group"
+            >
               <div className="w-11 h-11 rounded-[10px] flex-shrink-0 bg-teal-pale flex items-center justify-center text-[20px]">
                 {cond.icon}
               </div>

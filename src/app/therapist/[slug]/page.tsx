@@ -7,6 +7,7 @@ import {
   getTherapistImage,
   getTherapistBySlug,
 } from "@/lib/constants";
+import { canonical, jsonLd, SITE_NAME } from "@/lib/seo";
 
 export function generateStaticParams() {
   return THERAPISTS.map((therapist) => ({ slug: therapist.slug }));
@@ -18,14 +19,23 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const therapist = getTherapistBySlug((await params).slug);
-
+  if (!therapist) return { title: "Therapist Profile" };
+  const url = canonical(`/therapist/${therapist.slug}`);
+  const title = `${therapist.name} | Pediatric Therapist Jodhpur`;
+  const description = `${therapist.name}, ${therapist.designation}, supports children and families at Prarambh Rehabilitation Centre in Jodhpur.`;
   return {
-    title: therapist
-      ? `${therapist.name} | Parambh Rehab Center`
-      : "Therapist Profile",
-    description: therapist
-      ? `${therapist.name}, ${therapist.designation} at Parambh Rehab Center.`
-      : "Therapist profile at Parambh Rehab Center.",
+    title,
+    description,
+    ...(url ? { alternates: { canonical: url } } : {}),
+    openGraph: {
+      type: "profile",
+      locale: "en_IN",
+      title,
+      description,
+      siteName: SITE_NAME,
+      ...(url ? { url } : {}),
+    },
+    twitter: { card: "summary", title, description },
   };
 }
 
@@ -40,8 +50,43 @@ export default async function TherapistDetailPage({
     notFound();
   }
 
+  const profileUrl = canonical(`/therapist/${therapist.slug}`);
+  const personJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: therapist.name,
+    jobTitle: therapist.designation,
+    worksFor: { "@type": "MedicalBusiness", name: SITE_NAME },
+    ...(profileUrl ? { url: profileUrl } : {}),
+  };
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: canonical("/") },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Therapists",
+        item: canonical("/therapist"),
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: therapist.name,
+        item: profileUrl,
+      },
+    ],
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: jsonLd([personJsonLd, breadcrumbJsonLd]),
+        }}
+      />
       <header className="page-hero">
         <div className="site-container">
           <nav className="flex items-center gap-2 text-[13px] text-muted mb-4">
@@ -78,7 +123,7 @@ export default async function TherapistDetailPage({
                   width={therapist.name === "Lakshita Chouhan" ? 327 : 434}
                   height={therapist.name === "Lakshita Chouhan" ? 321 : 452}
                   quality={90}
-                  unoptimized
+                  sizes="250px"
                   className="h-full w-full object-cover object-center"
                   priority
                 />

@@ -15,18 +15,17 @@ export default function FacilityGallery() {
           </p>
         </div>
         <div className="facility-grid">
-          {FACILITY_IMAGES.slice(0, 5).map(({ image, label }, index) => (
+          {FACILITY_IMAGES.slice(0, 5).map(({ image }, index) => (
             <figure
               className={`facility-tile facility-tile-${index + 1}`}
-              key={label}
+              key={index}
             >
               <Image
                 src={image}
-                alt={label}
+                alt="Therapy and family activities at Prarambh Rehabilitation Centre"
                 fill
                 sizes="(max-width: 700px) 100vw, (max-width: 1000px) 50vw, 33vw"
               />
-              <figcaption>{label}</figcaption>
             </figure>
           ))}
         </div>
