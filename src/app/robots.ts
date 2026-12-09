@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
+import { SITE_URL } from "@/lib/seo";
 
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "").replace(/\/+$/, "");
   return {
     rules: [
       {
@@ -14,6 +14,6 @@ export default function robots(): MetadataRoute.Robots {
         allow: ["/", "/favicon.ico", "/favicon-*.png", "/apple-touch-icon.png", "/images/"],
       },
     ],
-    ...(baseUrl ? { sitemap: `${baseUrl}/sitemap.xml` } : {}),
+    sitemap: `${SITE_URL}/sitemap.xml`,
   };
 }

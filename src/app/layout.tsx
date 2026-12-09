@@ -13,6 +13,8 @@ const manrope = Manrope({
   display: "swap",
 });
 
+const googleVerificationToken = process.env.GOOGLE_SITE_VERIFICATION?.trim();
+
 export const metadata: Metadata = {
   metadataBase: SITE_URL ? new URL(SITE_URL) : undefined,
   title: {
@@ -77,6 +79,9 @@ export const metadata: Metadata = {
       "max-video-preview": -1,
     },
   },
+  verification: googleVerificationToken
+    ? { google: googleVerificationToken }
+    : undefined,
 };
 
 export default function RootLayout({

@@ -1,10 +1,10 @@
 import type { MetadataRoute } from "next";
 import { SERVICE_PAGES } from "@/lib/site-content";
 import { THERAPISTS } from "@/lib/constants";
+import { SITE_URL } from "@/lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "").replace(/\/+$/, "");
-  if (!baseUrl) return [];
+  const baseUrl = SITE_URL;
 
   const staticRoutes: Array<{ path: string; changeFrequency: "weekly" | "monthly" | "yearly"; priority: number }> = [
     { path: "", changeFrequency: "weekly", priority: 1 },
@@ -19,7 +19,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const entries: MetadataRoute.Sitemap = staticRoutes.map(({ path, changeFrequency, priority }) => ({
     url: `${baseUrl}${path ? `/${path}` : ""}`,
-    lastModified: new Date("2026-12-09"),
     changeFrequency,
     priority,
     ...(path === "" ? { images: [`${baseUrl}/images/prarambh-social-sharing.jpg`] } : {}),

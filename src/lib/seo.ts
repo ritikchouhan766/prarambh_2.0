@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL ?? ""
+  process.env.NEXT_PUBLIC_SITE_URL || "https://www.prarambhrehab.in"
 ).replace(/\/+$/, "");
 
 export const SITE_NAME = "Prarambh Rehabilitation Centre";
