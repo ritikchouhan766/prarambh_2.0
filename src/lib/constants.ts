@@ -2,11 +2,11 @@
 import bharatPhoto from "@/assets/therapist/mr_bharat.png";
 
 export const SITE = {
-  name: "Prarambh Rehabilitation Centre",
+  name: "Prarambh Child Rehabilitation Centre",
   tagline: "Empowering young minds and bodies",
   shortName: "Prarambh",
   phone: "+91 70238 78048",
-  whatsapp: "917023878048",
+  whatsapp: "+91 7023878048",
   email: "prarambhrehabilitationcenter@gmail.com",
   address: "House no 45A, Golf Course Park Rd, near KV School, Airforce, Jodhpur, Rajasthan 342011",
   locality: "Jodhpur",
@@ -85,7 +85,7 @@ export const FAQ_ITEMS = [
   {
     question: "Which therapies are available for children?",
     answer:
-      "Parambh supports pediatric physiotherapy, speech and language therapy, occupational therapy, behaviour therapy, special education, and psychological guidance.",
+      "Prarambh supports pediatric physiotherapy, speech and language therapy, occupational therapy, behaviour therapy, special education, and psychological guidance.",
   },
   {
     question: "How do I know which therapy is best for my child?",
@@ -377,7 +377,7 @@ export const SERVICES: ServiceDetail[] = [
     headline: "Helping your child move with confidence, strength, and joy.",
     actionLabel: "Book a Physiotherapy Assessment",
     fullDescription:
-      "Pediatric Physiotherapy at Parambh focuses on improving gross motor function, balance, posture, and physical independence. Through structured exercises, play-based mobility routines, and targeted physical conditioning, we help children reach physical milestones comfortably.",
+      "Pediatric Physiotherapy at Prarambh focuses on improving gross motor function, balance, posture, and physical independence. Through structured exercises, play-based mobility routines, and targeted physical conditioning, we help children reach physical milestones comfortably.",
     problems: [
       "Children experiencing delayed motor milestones (rolling, sitting, crawling, walking)",
       "Conditions like Cerebral Palsy, Down syndrome, or Spina Bifida",
@@ -401,7 +401,7 @@ export const SERVICES: ServiceDetail[] = [
     headline: "Support that meets your child where they are.",
     actionLabel: "Book a Speech Assessment",
     fullDescription:
-      "Speech therapy at Parambh addresses communication and feeding disorders across all levels — from non-verbal children to those navigating articulation, fluency, or language processing challenges. Our approach is play-based, parent-inclusive, and tailored to functional daily life.",
+      "Speech therapy at Prarambh addresses communication and feeding disorders across all levels — from non-verbal children to those navigating articulation, fluency, or language processing challenges. Our approach is play-based, parent-inclusive, and tailored to functional daily life.",
     problems: [
       "Children with speech delay or limited vocabulary",
       "Autism-related communication challenges and non-verbal needs",
@@ -566,7 +566,7 @@ export const THERAPISTS: Therapist[] = [
     { val: "61+", key: "Children" }   
   ],
   bio: [
-    "Lakshita Chouhan is a Master of Physiotherapy (MPT) graduate specializing in Pediatric Physiotherapy. She founded Prarambh Rehab Center to give families in Jodhpur access to expert, compassionate care close to home.",
+    "Lakshita Chouhan is a Master of Physiotherapy (MPT) graduate specializing in Pediatric Physiotherapy. She founded Prarambh Child Rehabilitation Centre to give families in Jodhpur access to expert, compassionate care close to home.",
     "She blends evidence-based physical therapy with a deep understanding of child development to help kids reach their unique milestones.",
     "Because therapy works best when families are involved, she builds practical parent training into every single treatment plan."
   ],
@@ -588,7 +588,7 @@ export const THERAPISTS: Therapist[] = [
     },
     {
       emoji: "🏥",
-      title: "Founded Prarambh Rehab Center, Jodhpur",
+      title: "Founded Prarambh Child Rehabilitation Centre, Jodhpur",
       description: "Established the centre to bring specialized pediatric rehabilitation to Jodhpur."
     }
   ]
@@ -647,7 +647,7 @@ export const THERAPISTS: Therapist[] = [
 ];
 
 // ─── TESTIMONIALS ───────────────────────────────────────────────────────────
-// Real reviews from parents and patients of Prarambham, Jodhpur.
+// Real reviews from parents and patients of Prarambh, Jodhpur.
 // COLOR ROTATION: teal → blue → sage → repeat
 // To add new reviews: copy one block, fill fields, keep color rotating.
 
@@ -905,7 +905,7 @@ export const TESTIMONIALS: Testimonial[] = [
     initial: "S",
     name: "Sumit Vaishnav",
     role: "Parent",
-    quote: "Parambh Rehab Center is the best rehabilitation centre in Jodhpur. Dr. Lakshita and team are exceptional.",
+    quote: "Prarambh Child Rehabilitation Centre is the best rehabilitation centre in Jodhpur. Dr. Lakshita and team are exceptional.",
     color: TC.blue,
   },
 ];

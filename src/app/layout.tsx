@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import brandIcon from "@/assets/hero/logo.svg";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
@@ -17,31 +16,55 @@ const manrope = Manrope({
 export const metadata: Metadata = {
   metadataBase: SITE_URL ? new URL(SITE_URL) : undefined,
   title: {
-    default: "Prarambh Rehabilitation Centre | Jodhpur",
-    template: "%s | Prarambh Jodhpur",
+    default: "Prarambh | Child Rehabilitation Centre in Jodhpur, Rajasthan",
+    template: "%s | Prarambh Child Rehabilitation Centre",
   },
   description:
-    "Prarambh Rehabilitation Centre provides child physiotherapy, speech and language therapy, occupational therapy, behaviour support, special education and psychological counselling in Jodhpur, Rajasthan.",
+    "Prarambh Child Rehabilitation Centre provides pediatric physiotherapy, speech therapy, occupational therapy, behaviour support, special education and child counseling in Jodhpur, Rajasthan.",
   authors: [{ name: SITE_NAME }],
   creator: SITE_NAME,
   publisher: SITE_NAME,
   applicationName: SITE_NAME,
   category: "health",
-  icons: { icon: brandIcon.src },
+  icons: {
+    icon: [
+      { url: "/favicon.ico", type: "image/x-icon", sizes: "48x48" },
+      { url: "/favicon-48x48.png", type: "image/png", sizes: "48x48" },
+      { url: "/favicon-96x96.png", type: "image/png", sizes: "96x96" },
+      { url: "/favicon-144x144.png", type: "image/png", sizes: "144x144" },
+      { url: "/favicon-192x192.png", type: "image/png", sizes: "192x192" },
+    ],
+    apple: [
+      { url: "/apple-touch-icon.png", type: "image/png", sizes: "180x180" },
+    ],
+    shortcut: "/favicon.ico",
+  },
   openGraph: {
     type: "website",
     locale: "en_IN",
-    title: "Prarambh Rehabilitation Centre | Jodhpur",
+    title: "Prarambh | Child Rehabilitation Centre in Jodhpur",
     description:
-      "Child rehabilitation and pediatric therapy services in Jodhpur, Rajasthan.",
-    siteName: SITE_NAME,
-    ...(SITE_URL ? { url: SITE_URL } : {}),
+      "Pediatric physiotherapy, speech therapy, occupational therapy and child rehabilitation services in Jodhpur, Rajasthan.",
+    siteName: "Prarambh",
+    url: "https://www.prarambhrehab.in/",
+    ...(SITE_URL
+      ? {
+          images: [
+            {
+              url: `${SITE_URL}/images/prarambh-social-sharing.jpg`,
+              width: 1200,
+              height: 630,
+              alt: "Prarambh Child Rehabilitation Centre — Jodhpur",
+            },
+          ],
+        }
+      : {}),
   },
   twitter: {
     card: "summary_large_image",
-    title: "Prarambh Rehabilitation Centre | Jodhpur",
+    title: "Prarambh | Child Rehabilitation Centre in Jodhpur",
     description:
-      "Child rehabilitation and pediatric therapy services in Jodhpur, Rajasthan.",
+      "Pediatric physiotherapy, speech therapy, occupational therapy and child rehabilitation services in Jodhpur, Rajasthan.",
   },
   robots: {
     index: true,
@@ -65,9 +88,14 @@ export default function RootLayout({
     "@context": "https://schema.org",
     "@type": ["Organization", "MedicalBusiness", "LocalBusiness"],
     ...(SITE_URL ? { "@id": `${SITE_URL}/#organization` } : {}),
-    name: SITE_NAME,
-    alternateName: "Prarambh Child Rehabilitation Center",
-    url: SITE_URL || undefined,
+    name: "Prarambh Child Rehabilitation Centre",
+    alternateName: [
+      "Prarambh",
+      "Prarambh Child Rehabilitation Centre",
+      "Prarambh Rehab",
+    ],
+    url: "https://www.prarambhrehab.in/",
+    logo: "https://www.prarambhrehab.in/favicon-192x192.png",
     telephone: SITE.phone,
     email: SITE.email,
     address: {
@@ -88,13 +116,6 @@ export default function RootLayout({
     sameAs: ["https://www.instagram.com/prarambh_rehab_jodhpur24/"],
   };
 
-  const website = {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    name: SITE_NAME,
-    inLanguage: "en-IN",
-  };
-
   return (
     <html
       lang="en-IN"
@@ -107,7 +128,7 @@ export default function RootLayout({
         <script
           suppressHydrationWarning
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: jsonLd([organization, website]) }}
+          dangerouslySetInnerHTML={{ __html: jsonLd([organization]) }}
         />
         <Navbar />
         <main>{children}</main>

@@ -4,9 +4,9 @@ import { CONDITIONS, SITE } from "@/lib/constants";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Developmental Conditions & Child Therapy Support",
+  title: "Child Development Conditions | Prarambh Rehab Jodhpur",
   description:
-    "Understand common signs of speech delay, autism, ADHD, cerebral palsy, developmental delay and learning difficulties and explore therapy support in Jodhpur.",
+    "Understand autism, ADHD, cerebral palsy, speech delay and developmental delay signs at Prarambh Child Rehabilitation Centre in Jodhpur.",
   path: "/conditions",
 });
 

@@ -5,9 +5,9 @@ import { THERAPISTS, getTherapistImage } from "@/lib/constants";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Pediatric Therapists at Prarambh Jodhpur",
+  title: "Pediatric Therapists at Prarambh | Child Rehab Jodhpur",
   description:
-    "Meet the Prarambh therapy team supporting children and families in Jodhpur through pediatric rehabilitation and developmental care.",
+    "Meet Prarambh's pediatric physiotherapy and rehabilitation team supporting children and families in Jodhpur.",
   path: "/therapist",
 });
 

@@ -53,7 +53,8 @@ export default function Hero() {
             Jodhpur
           </p>
           <h1 id="hero-heading">
-            Helping children grow stronger, move better, and live independently.
+            Prarambh Child Rehabilitation Centre — helping children grow
+            stronger and live independently.
           </h1>
           <p className="hero-intro">
             Early therapy and expert care for your child&apos;s development — in

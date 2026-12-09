@@ -268,7 +268,7 @@ function FeedbackModal({ onClose }: { onClose: () => void }) {
                   <textarea
                     value={review}
                     onChange={(e) => setReview(e.target.value)}
-                    placeholder="Tell other parents about your experience at Parambh..."
+                    placeholder="Tell other parents about your experience at Prarambh..."
                     required
                     rows={4}
                     className="w-full px-4 py-3 rounded-lg outline-none transition-all duration-150 resize-none"
@@ -383,7 +383,7 @@ function FeedbackModal({ onClose }: { onClose: () => void }) {
                   }}
                 >
                   It only takes 30 seconds and helps more families discover
-                  Parambh on Google Maps.
+                  Prarambh on Google Maps.
                 </p>
                 <a
                   href={GOOGLE_REVIEW_LINK}
@@ -706,7 +706,7 @@ export default function Testimonials() {
                   className="font-serif mb-1"
                   style={{ fontSize: "17px", color: "#2C3E50" }}
                 >
-                  Have you visited Parambh?
+                  Have you visited Prarambh?
                 </h4>
                 <p style={{ fontSize: "14px", color: "#718096" }}>
                   Share your experience — it helps other families in Jodhpur

@@ -8,9 +8,9 @@ import { SITE, HOURS, EMAIL_COMPOSE_URL } from "@/lib/constants";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Contact Prarambh in Jodhpur | Book an Assessment",
+  title: "Contact Prarambh Child Rehab | Book Therapy in Jodhpur",
   description:
-    "Contact Prarambh Rehabilitation Centre in Jodhpur by phone, WhatsApp or online form to ask about child rehabilitation and therapy appointments.",
+    "Contact Prarambh Child Rehabilitation Centre in Jodhpur by phone, WhatsApp or online form to book pediatric therapy assessments and appointments.",
   path: "/contact",
 });
 
@@ -345,7 +345,7 @@ export default function ContactPage() {
                     allowFullScreen
                     loading="lazy"
                     referrerPolicy="no-referrer-when-downgrade"
-                    title="Prarambh Child Rehabilitation Center Location"
+                    title="Prarambh Child Rehabilitation Centre Location"
                   />
                 </div>
 

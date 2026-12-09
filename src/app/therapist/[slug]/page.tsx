@@ -21,8 +21,8 @@ export async function generateMetadata({
   const therapist = getTherapistBySlug((await params).slug);
   if (!therapist) return { title: "Therapist Profile" };
   const url = canonical(`/therapist/${therapist.slug}`);
-  const title = `${therapist.name} | Pediatric Therapist Jodhpur`;
-  const description = `${therapist.name}, ${therapist.designation}, supports children and families at Prarambh Rehabilitation Centre in Jodhpur.`;
+  const title = `${therapist.name} | Pediatric Therapist at Prarambh Jodhpur`;
+  const description = `${therapist.name}, ${therapist.designation}, supports children and families at Prarambh Child Rehabilitation Centre in Jodhpur.`;
   return {
     title,
     description,
@@ -32,7 +32,7 @@ export async function generateMetadata({
       locale: "en_IN",
       title,
       description,
-      siteName: SITE_NAME,
+      siteName: "Prarambh",
       ...(url ? { url } : {}),
     },
     twitter: { card: "summary", title, description },

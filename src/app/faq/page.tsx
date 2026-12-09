@@ -4,9 +4,9 @@ import FAQAccordion, { type FaqCategory } from "./FAQAccordion";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Child Therapy FAQs for Parents",
+  title: "Child Therapy FAQs | Prarambh Child Rehabilitation Centre Jodhpur",
   description:
-    "Answers for parents about pediatric assessments, therapy services, first visits, appointments and developmental support at Prarambh in Jodhpur.",
+    "Answers for parents about pediatric assessments, physiotherapy, speech therapy, occupational therapy, first visits and appointments at Prarambh in Jodhpur.",
   path: "/faq",
 });
 
@@ -23,7 +23,7 @@ const FAQ_CATEGORIES: FaqCategory[] = [
       {
         question: "Where is the centre located?",
         answer:
-          "Prarambh Rehab Center is in the Air Force Area of Jodhpur, Rajasthan. Use the directions link on the Contact page to view the map before visiting.",
+          "Prarambh Child Rehabilitation Centre is in the Air Force Area of Jodhpur, Rajasthan. Use the directions link on the Contact page to view the map before visiting.",
       },
       {
         question: "Do I need a referral before contacting the centre?",

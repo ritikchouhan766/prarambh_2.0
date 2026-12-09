@@ -7,14 +7,22 @@ import Testimonials from "@/components/Testimonials";
 import CTA from "@/components/CTA";
 import FacilityGallery from "@/components/FacilityGallery";
 import { WHY_US, ASSESSMENT_STEPS, FAQ_ITEMS, SITE } from "@/lib/constants";
-import { pageMetadata } from "@/lib/seo";
+import { jsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Child Rehabilitation Centre in Jodhpur",
+  title: "Prarambh | Child Rehabilitation Centre in Jodhpur",
   description:
-    "Prarambh offers pediatric physiotherapy, speech therapy, occupational therapy, behaviour support, special education and child development services in Jodhpur, Rajasthan.",
+    "Prarambh Child Rehabilitation Centre provides pediatric physiotherapy, speech therapy, occupational therapy, behaviour therapy, special education and child development support in Jodhpur, Rajasthan.",
   path: "/",
 });
+
+const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "Prarambh",
+  alternateName: ["Prarambh Child Rehabilitation Centre", "Prarambh Rehab"],
+  url: "https://www.prarambhrehab.in/",
+};
 
 // ── ABOUT SECTION ──────────────────────────────────────────────────────────────
 function About() {
@@ -345,6 +353,11 @@ function WhyUs() {
 export default function HomePage() {
   return (
     <>
+      <script
+        suppressHydrationWarning
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLd(websiteJsonLd) }}
+      />
       <Hero />
       <CarePromise />
       <About />

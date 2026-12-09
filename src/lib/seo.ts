@@ -36,7 +36,7 @@ export function pageMetadata({
       url,
       title,
       description,
-      siteName: SITE_NAME,
+      siteName: "Prarambh",
       ...(SITE_URL ? { images: [{ url: ogImage, width: 1200, height: 630, alt: `${title} — ${SITE_NAME}` }] } : {}),
     },
     twitter: {

@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Prarambh Therapy Centre Gallery | Jodhpur",
+  title: "Prarambh Child Rehab Gallery | Therapy Centre Jodhpur",
   description:
-    "View the child-friendly therapy spaces and activities at Prarambh Rehabilitation Centre in Jodhpur, Rajasthan.",
+    "View child-friendly therapy spaces, physiotherapy activities and rehabilitation facilities at Prarambh in Jodhpur, Rajasthan.",
   path: "/gallery",
 });
 

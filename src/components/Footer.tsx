@@ -131,7 +131,9 @@ export default function Footer() {
           </div>
         </div>
         <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} Parambh Rehab Center.</span>
+          <span>
+            © {new Date().getFullYear()} Prarambh Child Rehabilitation Centre.
+          </span>
           <span>Made with care for brighter futures.</span>
         </div>
       </div>

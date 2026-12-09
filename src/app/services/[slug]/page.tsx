@@ -6,34 +6,34 @@ import { canonical, jsonLd, SITE_NAME } from "@/lib/seo";
 
 const serviceSeo: Record<string, { title: string; description: string }> = {
   "pediatric-physiotherapy": {
-    title: "Pediatric Physiotherapy in Jodhpur",
+    title: "Pediatric Physiotherapy at Prarambh | Jodhpur",
     description:
-      "Child physiotherapy in Jodhpur for movement, balance, posture, motor delay and cerebral palsy rehabilitation at Prarambh.",
+      "Child physiotherapy at Prarambh in Jodhpur for movement, balance, posture, motor delay and cerebral palsy rehabilitation.",
   },
   "speech-therapy": {
-    title: "Speech Therapy for Children in Jodhpur",
+    title: "Child Speech Therapy at Prarambh | Jodhpur",
     description:
-      "Speech and language therapy in Jodhpur for speech delay, articulation, autism communication needs and early language development.",
+      "Speech and language therapy at Prarambh in Jodhpur for speech delay, articulation, autism communication needs and early language development.",
   },
   "occupational-therapy": {
-    title: "Occupational Therapy & Sensory Integration in Jodhpur",
+    title: "Occupational Therapy at Prarambh | Jodhpur",
     description:
-      "Occupational therapy and sensory integration support in Jodhpur for fine motor skills, self-care, attention and daily participation.",
+      "Occupational therapy and sensory integration at Prarambh in Jodhpur for fine motor skills, self-care, attention and daily participation.",
   },
   "behaviour-therapy": {
-    title: "Behaviour Therapy for Children in Jodhpur",
+    title: "Behaviour Therapy at Prarambh | Jodhpur",
     description:
-      "Behaviour therapy in Jodhpur for emotional regulation, routines, ADHD support, social skills and constructive coping strategies.",
+      "Behaviour therapy at Prarambh in Jodhpur for emotional regulation, routines, ADHD support, social skills and constructive coping strategies.",
   },
   "special-education": {
-    title: "Special Education Centre in Jodhpur",
+    title: "Special Education at Prarambh | Jodhpur",
     description:
-      "Individualized special education and learning support in Jodhpur for developmental delay, learning differences and school readiness.",
+      "Individualized special education at Prarambh in Jodhpur for developmental delay, learning differences and school readiness.",
   },
   "psychological-counselling": {
-    title: "Child Psychological Counselling in Jodhpur",
+    title: "Child Counselling at Prarambh | Jodhpur",
     description:
-      "Psychological counselling and child guidance in Jodhpur for emotional, social, developmental and family support needs.",
+      "Psychological counselling and child guidance at Prarambh in Jodhpur for emotional, social, developmental and family support needs.",
   },
 };
 

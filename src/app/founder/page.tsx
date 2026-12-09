@@ -5,9 +5,9 @@ import { getTherapistImage, THERAPISTS } from "@/lib/constants";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Our Founder | Prarambh Rehabilitation Jodhpur",
+  title: "Founder of Prarambh | Child Rehabilitation Centre Jodhpur",
   description:
-    "Learn about the founder and clinical philosophy behind Prarambh Rehabilitation Centre in Jodhpur, Rajasthan.",
+    "Meet the founder and learn about the clinical philosophy behind Prarambh Child Rehabilitation Centre in Jodhpur, Rajasthan.",
   path: "/founder",
 });
 
@@ -22,7 +22,7 @@ export default function FounderPage() {
             <span>/</span>
             <strong>Our founder</strong>
           </nav>
-          <p className="eyebrow">The person behind Parambh</p>
+          <p className="eyebrow">The person behind Prarambh</p>
           <h1>Care built around possibility.</h1>
           <p>
             Meet the clinician and founder creating a more thoughtful path to

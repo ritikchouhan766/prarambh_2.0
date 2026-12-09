@@ -4,9 +4,9 @@ import { SERVICES } from "@/lib/constants";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Pediatric Therapy Services in Jodhpur",
+  title: "Prarambh Child Rehab Services | Therapy for Children in Jodhpur",
   description:
-    "Explore pediatric physiotherapy, speech therapy, occupational therapy, sensory integration, behaviour therapy, special education and child counselling at Prarambh Jodhpur.",
+    "Explore pediatric physiotherapy, speech therapy, occupational therapy, sensory integration, behaviour therapy, special education and child counselling at Prarambh Child Rehabilitation Centre in Jodhpur.",
   path: "/services",
 });
 
@@ -34,7 +34,7 @@ export default function ServicesPage() {
             Our Therapy Services
           </h1>
           <p className="text-muted text-[17px] max-w-[600px]">
-            Every service at Parambh is designed with one goal: giving your
+            Every service at Prarambh is designed with one goal: giving your
             child the best possible chance at an independent, fulfilling life.
           </p>
         </div>

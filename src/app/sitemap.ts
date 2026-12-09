@@ -19,8 +19,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const entries: MetadataRoute.Sitemap = staticRoutes.map(({ path, changeFrequency, priority }) => ({
     url: `${baseUrl}${path ? `/${path}` : ""}`,
+    lastModified: new Date("2026-12-09"),
     changeFrequency,
     priority,
+    ...(path === "" ? { images: [`${baseUrl}/images/prarambh-social-sharing.jpg`] } : {}),
   }));
 
   for (const service of SERVICE_PAGES) {
